@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">طاجن مكرونة قلم بالفراخ والصلصة</title>
+  <desc id="desc">رسم لطاجن خزفي يحتوي على مكرونة قلم بصلصة طماطم وقطع فراخ.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#f8dca6"/>
+      <stop offset="1" stop-color="#c86e3c"/>
+    </linearGradient>
+    <radialGradient id="sauce">
+      <stop stop-color="#f25b25"/>
+      <stop offset=".76" stop-color="#bf2715"/>
+      <stop offset="1" stop-color="#74180f"/>
+    </radialGradient>
+    <linearGradient id="dish" x2="0" y2="1">
+      <stop stop-color="#fff1d2"/>
+      <stop offset=".55" stop-color="#d89a57"/>
+      <stop offset="1" stop-color="#8e452b"/>
+    </linearGradient>
+    <linearGradient id="pasta" x2="0" y2="1">
+      <stop stop-color="#ffe89b"/>
+      <stop offset=".45" stop-color="#eeb94f"/>
+      <stop offset="1" stop-color="#b66a24"/>
+    </linearGradient>
+    <linearGradient id="chicken" x2="0" y2="1">
+      <stop stop-color="#ffe0a1"/>
+      <stop offset="1" stop-color="#c87535"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13"/>
+      <feOffset dy="15"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="penne">
+      <path d="M-25-10 Q-22-16-16-13 L22 4 Q29 8 25 15 L20 23 Q17 28 10 24 L-24 8 Q-30 5-27-2Z" fill="url(#pasta)" stroke="#9d581d" stroke-width="2"/>
+      <path d="M-24-9L-17-12M-27 4L-21 1M20 5L25 3M17 24L21 19" fill="none" stroke="#fff0b5" stroke-width="2" opacity=".8"/>
+      <ellipse cx="-23" cy="-2" rx="4" ry="7" transform="rotate(25 -23 -2)" fill="#a9541e" opacity=".72"/>
+      <ellipse cx="22" cy="12" rx="4" ry="7" transform="rotate(25 22 12)" fill="#8d431a" opacity=".72"/>
+    </g>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <circle cx="130" cy="93" r="95" fill="#fff1c8" opacity=".18"/>
+  <circle cx="760" cy="460" r="150" fill="#7c2919" opacity=".12"/>
+  <ellipse cx="450" cy="465" rx="325" ry="48" fill="#6c2c1b" opacity=".24"/>
+  <g filter="url(#shadow)">
+    <path d="M155 255 Q450 185 745 255 L704 409 Q450 486 196 409Z" fill="url(#dish)" stroke="#783a25" stroke-width="12"/>
+    <ellipse cx="450" cy="257" rx="296" ry="118" fill="#fff0ce" stroke="#a65c31" stroke-width="14"/>
+    <ellipse cx="450" cy="253" rx="264" ry="93" fill="url(#sauce)"/>
+    <g opacity=".97">
+      <use href="#penne" transform="translate(270 220) rotate(-17)"/>
+      <use href="#penne" transform="translate(330 193) rotate(24)"/>
+      <use href="#penne" transform="translate(400 213) rotate(-34)"/>
+      <use href="#penne" transform="translate(470 187) rotate(9)"/>
+      <use href="#penne" transform="translate(535 218) rotate(36)"/>
+      <use href="#penne" transform="translate(600 203) rotate(-18)"/>
+      <use href="#penne" transform="translate(660 240) rotate(24)"/>
+      <use href="#penne" transform="translate(292 274) rotate(30)"/>
+      <use href="#penne" transform="translate(365 263) rotate(-13)"/>
+      <use href="#penne" transform="translate(438 279) rotate(19)"/>
+      <use href="#penne" transform="translate(510 263) rotate(-25)"/>
+      <use href="#penne" transform="translate(580 279) rotate(9)"/>
+      <use href="#penne" transform="translate(642 287) rotate(-31)"/>
+      <use href="#penne" transform="translate(333 321) rotate(-23)"/>
+      <use href="#penne" transform="translate(408 322) rotate(28)"/>
+      <use href="#penne" transform="translate(487 321) rotate(-4)"/>
+      <use href="#penne" transform="translate(559 326) rotate(31)"/>
+      <use href="#penne" transform="translate(617 323) rotate(-18)"/>
+    </g>
+    <g fill="url(#chicken)" stroke="#a74d21" stroke-width="3">
+      <path d="M300 226l33-14 28 16-8 30-34 7-22-17z"/>
+      <path d="M450 232l28-18 32 12 4 29-31 16-30-13z"/>
+      <path d="M566 242l31-13 25 18-8 29-34 4-21-19z"/>
+      <path d="M369 291l30-15 29 16-5 29-33 10-25-17z"/>
+      <path d="M510 302l31-17 29 14 2 28-33 13-27-16z"/>
+    </g>
+    <g fill="#4d7b38">
+      <path d="M347 198q10-19 27-9-5 18-24 20z"/>
+      <path d="M525 202q11-20 27-8-7 18-25 19z"/>
+      <path d="M427 344q9-18 25-8-5 17-22 19z"/>
+    </g>
+    <g fill="#ffd46a">
+      <circle cx="390" cy="232" r="5"/><circle cx="536" cy="253" r="4"/>
+      <circle cx="620" cy="219" r="5"/><circle cx="462" cy="302" r="4"/>
+    </g>
+  </g>
+  <path d="M197 396Q450 468 703 396" fill="none" stroke="#fff0cf" stroke-width="8" opacity=".58"/>
+</svg>

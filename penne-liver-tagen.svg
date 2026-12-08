@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">طاجن مكرونة قلم بالكبدة والصلصة</title>
+  <desc id="desc">رسم لطاجن خزفي يحتوي على مكرونة قلم بصلصة طماطم وقطع كبدة متبلة.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#f4d5a0"/>
+      <stop offset="1" stop-color="#ba6742"/>
+    </linearGradient>
+    <radialGradient id="sauce">
+      <stop stop-color="#ef5425"/>
+      <stop offset=".76" stop-color="#b82015"/>
+      <stop offset="1" stop-color="#6e1d17"/>
+    </radialGradient>
+    <linearGradient id="dish" x2="0" y2="1">
+      <stop stop-color="#fff0d0"/>
+      <stop offset=".55" stop-color="#d69755"/>
+      <stop offset="1" stop-color="#85412b"/>
+    </linearGradient>
+    <linearGradient id="pasta" x2="0" y2="1">
+      <stop stop-color="#ffe79b"/>
+      <stop offset=".45" stop-color="#e8b64c"/>
+      <stop offset="1" stop-color="#a95c20"/>
+    </linearGradient>
+    <linearGradient id="liver" x2="0" y2="1">
+      <stop stop-color="#a9432b"/>
+      <stop offset=".55" stop-color="#76251f"/>
+      <stop offset="1" stop-color="#431b1a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13"/>
+      <feOffset dy="15"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="penne">
+      <path d="M-25-10 Q-22-16-16-13 L22 4 Q29 8 25 15 L20 23 Q17 28 10 24 L-24 8 Q-30 5-27-2Z" fill="url(#pasta)" stroke="#96521e" stroke-width="2"/>
+      <path d="M-24-9L-17-12M-27 4L-21 1M20 5L25 3M17 24L21 19" fill="none" stroke="#fff0b5" stroke-width="2" opacity=".8"/>
+      <ellipse cx="-23" cy="-2" rx="4" ry="7" transform="rotate(25 -23 -2)" fill="#a9541e" opacity=".72"/>
+      <ellipse cx="22" cy="12" rx="4" ry="7" transform="rotate(25 22 12)" fill="#8d431a" opacity=".72"/>
+    </g>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <circle cx="133" cy="95" r="95" fill="#fff0ca" opacity=".18"/>
+  <circle cx="756" cy="455" r="145" fill="#6a2419" opacity=".13"/>
+  <ellipse cx="450" cy="465" rx="325" ry="48" fill="#61251a" opacity=".25"/>
+  <g filter="url(#shadow)">
+    <path d="M155 255 Q450 185 745 255 L704 409 Q450 486 196 409Z" fill="url(#dish)" stroke="#743a28" stroke-width="12"/>
+    <ellipse cx="450" cy="257" rx="296" ry="118" fill="#fff0ce" stroke="#a65b32" stroke-width="14"/>
+    <ellipse cx="450" cy="253" rx="264" ry="93" fill="url(#sauce)"/>
+    <g opacity=".97">
+      <use href="#penne" transform="translate(270 220) rotate(-17)"/>
+      <use href="#penne" transform="translate(330 193) rotate(24)"/>
+      <use href="#penne" transform="translate(400 213) rotate(-34)"/>
+      <use href="#penne" transform="translate(470 187) rotate(9)"/>
+      <use href="#penne" transform="translate(535 218) rotate(36)"/>
+      <use href="#penne" transform="translate(600 203) rotate(-18)"/>
+      <use href="#penne" transform="translate(660 240) rotate(24)"/>
+      <use href="#penne" transform="translate(292 274) rotate(30)"/>
+      <use href="#penne" transform="translate(365 263) rotate(-13)"/>
+      <use href="#penne" transform="translate(438 279) rotate(19)"/>
+      <use href="#penne" transform="translate(510 263) rotate(-25)"/>
+      <use href="#penne" transform="translate(580 279) rotate(9)"/>
+      <use href="#penne" transform="translate(642 287) rotate(-31)"/>
+      <use href="#penne" transform="translate(333 321) rotate(-23)"/>
+      <use href="#penne" transform="translate(408 322) rotate(28)"/>
+      <use href="#penne" transform="translate(487 321) rotate(-4)"/>
+      <use href="#penne" transform="translate(559 326) rotate(31)"/>
+      <use href="#penne" transform="translate(617 323) rotate(-18)"/>
+    </g>
+    <g fill="url(#liver)" stroke="#4b1b19" stroke-width="3">
+      <path d="M295 225q18-17 39-7l20 18-8 25-34 5-24-17z"/>
+      <path d="M442 225q20-18 41-6l20 18-5 27-32 10-29-17z"/>
+      <path d="M565 242q19-16 39-7l18 19-9 25-31 5-24-17z"/>
+      <path d="M362 291q19-17 41-6l20 17-6 28-34 9-27-18z"/>
+      <path d="M510 299q18-18 40-7l20 17 1 27-33 12-29-17z"/>
+    </g>
+    <g fill="#f3bf52" opacity=".9">
+      <path d="M315 218l14 5-5 9-14-4z"/><path d="M463 222l15 4-5 9-14-5z"/>
+      <path d="M581 240l14 4-5 9-14-5z"/><path d="M380 290l14 5-5 9-14-5z"/>
+      <path d="M528 298l14 5-5 9-14-5z"/>
+    </g>
+    <g fill="#4e7a38">
+      <path d="M347 198q10-19 27-9-5 18-24 20z"/>
+      <path d="M525 202q11-20 27-8-7 18-25 19z"/>
+      <path d="M427 344q9-18 25-8-5 17-22 19z"/>
+    </g>
+  </g>
+  <path d="M197 396Q450 468 703 396" fill="none" stroke="#fff0cf" stroke-width="8" opacity=".58"/>
+</svg>
