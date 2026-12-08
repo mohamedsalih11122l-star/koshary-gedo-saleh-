@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدو صالح | كشري أصلي من قلب مصر</title>
+    <meta name="description" content="جدو صالح — كشري مصرية أصلي، طعم يحكي حكاية.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f9f3e8;
+            --paper: #fffaf1;
+            --red: #a82416;
+            --red-dark: #74180f;
+            --yellow: #f1b52b;
+            --green: #274d37;
+            --ink: #231d18;
+            --muted: #74675b;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: "Tajawal", sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input { font-family: inherit; }
+
+        .topbar {
+            height: 36px;
+            background: var(--red-dark);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        nav {
+            height: 82px;
+            background: rgba(249, 243, 232, .96);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(24px, calc((100% - 1180px) / 2));
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid rgba(35, 29, 24, .08);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--red);
+            color: var(--yellow);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: 900;
+            box-shadow: inset 0 0 0 3px var(--yellow);
+        }
+        .brand-name { line-height: 1; }
+        .brand-name strong { display: block; font-size: 25px; color: var(--red); }
+        .brand-name span { font-size: 11px; color: var(--muted); }
+
+        .nav-links { display: flex; align-items: center; gap: 34px; font-weight: 700; }
+        .nav-links a { transition: color .2s; }
+        .nav-links a:hover { color: var(--red); }
+
+        .nav-order {
+            background: var(--red);
+            color: white;
+            border: 0;
+            border-radius: 4px;
+            padding: 13px 20px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--yellow);
+        }
+
+        .menu-toggle { display: none; border: 0; background: none; font-size: 28px; cursor: pointer; }
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(90deg, rgba(35,29,24,.78) 0%, rgba(35,29,24,.42) 48%, rgba(35,29,24,.05) 100%),
+                url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Abu_tariq_koshari.jpg/1280px-Abu_tariq_koshari.jpg") center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        .hero-inner { width: min(1180px, calc(100% - 48px)); margin: auto; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--yellow);
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--yellow); }
+        .hero h1 { max-width: 650px; margin: 0 0 18px; font-size: clamp(52px, 7vw, 88px); line-height: 1.02; }
+        .hero h1 span { color: var(--yellow); }
+        .hero p { max-width: 520px; font-size: 20px; line-height: 1.8; margin: 0 0 30px; color: #f5eee4; }
+        .hero-actions { display: flex; gap: 14px; }
+        .btn {
+            border: 0;
+            border-radius: 4px;
+            padding: 15px 24px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--yellow); color: var(--ink); box-shadow: 5px 5px 0 var(--red); }
+        .btn-secondary { background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.5); }
+
+        .section { padding: 92px 24px; }
+        .container { max-width: 1180px; margin: auto; }
+        .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 36px; }
+        .kicker { color: var(--red); font-weight: 900; font-size: 14px; }
+        .section h2 { margin: 7px 0 0; font-size: clamp(36px, 5vw, 54px); line-height: 1.1; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .dish {
+            background: var(--paper);
+            border: 1px solid rgba(35,29,24,.09);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .dish:hover { transform: translateY(-7px); box-shadow: 0 18px 35px rgba(72,48,30,.12); }
+        .dish-image { height: 230px; background-size: cover; background-position: center; position: relative; }
+        .dish-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .dish:first-child .dish-image { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Egyptian_Koshari.jpg/1280px-Egyptian_Koshari.jpg"); }
+        .dish:nth-child(2) .dish-image { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/1280px-Egyptian_food_Koshary.jpg"); }
+        .dish:nth-child(3) .dish-image { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Koshari_tahrir.jpg/1280px-Koshari_tahrir.jpg"); }
+        .tag { position: absolute; top: 14px; right: 14px; z-index: 1; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 900; padding: 7px 10px; border-radius: 3px; }
+        .dish-info { padding: 22px; }
+        .dish-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .dish-title h3 { margin: 0; font-size: 23px; }
+        .price { color: var(--red); font-size: 21px; font-weight: 900; white-space: nowrap; }
+        .dish-info p { color: var(--muted); line-height: 1.7; margin: 10px 0 14px; }
+        .dish-options { color: var(--muted); line-height: 1.8; margin: 0 0 14px; padding-right: 18px; }
+        .price-list { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; text-align: right; white-space: nowrap; }
+        .price-list th, .price-list td { padding: 8px 6px; border-bottom: 1px solid rgba(35,29,24,.1); }
+        .price-list th { color: var(--red-dark); font-weight: 900; }
+        .price-list td:not(:first-child), .price-list th:not(:first-child) { text-align: center; white-space: nowrap; }
+        .price-note { color: var(--muted); font-size: 12px; margin: -8px 0 14px; }
+        .order-options { display: grid; gap: 10px; margin: 14px 0; }
+        .order-option { display: grid; gap: 5px; color: var(--muted); font-size: 14px; font-weight: 700; }
+        .order-option select, .quantity-input {
+            width: 100%; min-height: 42px; padding: 8px 10px;
+            border: 1px solid rgba(35,29,24,.2); border-radius: 4px;
+            background: white; color: var(--ink); font: inherit;
+        }
+        .order-price { color: var(--red); font-weight: 900; }
+        .quantity-input { max-width: 100px; }
+        .nav-order { position: relative; }
+        .cart-count {
+            display: inline-grid; place-items: center; min-width: 22px; height: 22px;
+            margin-right: 6px; padding: 0 5px; border-radius: 50%;
+            background: var(--yellow); color: var(--ink); font-size: 12px;
+        }
+        .add-btn { width: 100%; padding: 11px; border: 1px solid rgba(168,36,22,.25); background: transparent; color: var(--red); border-radius: 4px; font-weight: 900; cursor: pointer; }
+        .add-btn:hover { background: var(--red); color: white; }
+        .order-dialog {
+            width: min(560px, calc(100% - 28px)); max-height: 85vh; padding: 0;
+            border: 0; border-radius: 8px; background: var(--paper); color: var(--ink);
+            box-shadow: 0 20px 70px rgba(0,0,0,.35);
+        }
+        .order-dialog::backdrop { background: rgba(25,19,15,.65); }
+        .order-dialog-inner { padding: 24px; }
+        .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .dialog-heading h2 { margin: 0; font-size: 28px; }
+        .dialog-close { border: 0; background: transparent; color: var(--ink); font-size: 28px; cursor: pointer; }
+        .cart-items { display: grid; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
+        .cart-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(35,29,24,.12); }
+        .cart-item-details { display: grid; gap: 4px; }
+        .cart-item-details small { color: var(--muted); }
+        .cart-remove { border: 1px solid rgba(168,36,22,.3); border-radius: 4px; padding: 7px 10px; background: transparent; color: var(--red); cursor: pointer; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 900; }
+        .cart-empty { color: var(--muted); text-align: center; padding: 22px 0; }
+        .cart-clear { width: 100%; margin-top: 16px; padding: 11px; border: 1px solid rgba(35,29,24,.2); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+        .checkout-form { display: grid; gap: 12px; margin-top: 24px; }
+        .checkout-form h3 { margin: 0; font-size: 21px; }
+        .checkout-field { display: grid; gap: 6px; font-weight: 700; }
+        .checkout-field input, .checkout-field textarea, .order-summary {
+            width: 100%; padding: 10px 12px; border: 1px solid rgba(35,29,24,.2);
+            border-radius: 4px; background: white; color: var(--ink); font: inherit;
+        }
+        .checkout-field textarea { min-height: 84px; resize: vertical; }
+        .checkout-submit, .copy-order {
+            width: 100%; padding: 12px; border: 0; border-radius: 4px;
+            background: var(--red); color: white; font: inherit; font-weight: 900; cursor: pointer;
+        }
+        .order-summary-wrap { display: grid; gap: 8px; margin-top: 18px; }
+        .order-summary { min-height: 160px; resize: vertical; direction: rtl; }
+        .checkout-hint { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+
+        .story { background: var(--green); color: white; overflow: hidden; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+        .story-photo {
+            min-height: 470px;
+            border-radius: 8px;
+            background: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Koshari_Group_Banner_Photo.jpg/1280px-Koshari_Group_Banner_Photo.jpg") center/cover;
+            border: 10px solid rgba(255,255,255,.07);
+            position: relative;
+        }
+        .story-photo::after { content: "منذ 1984"; position: absolute; left: -20px; bottom: 30px; background: var(--yellow); color: var(--ink); font-size: 22px; font-weight: 900; padding: 14px 18px; transform: rotate(-3deg); }
+        .story .kicker { color: var(--yellow); }
+        .story h2 { margin-bottom: 20px; }
+        .story p { color: #dfebdf; line-height: 2; font-size: 18px; }
+        .stats { display: flex; gap: 42px; margin-top: 28px; }
+        .stat strong { display: block; color: var(--yellow); font-size: 32px; }
+        .stat span { color: #d3dfd5; }
+
+        .visit { background: var(--yellow); }
+        .visit-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; }
+        .visit h2 { font-size: clamp(38px, 5vw, 62px); }
+        .visit p { font-size: 18px; }
+        .visit-card { background: var(--paper); padding: 30px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--red); transform: rotate(1deg); }
+        .visit-card div { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px dashed #bdb2a3; padding: 13px 0; }
+        .visit-card div:last-child { border: 0; }
+
+        footer { background: var(--ink); color: white; padding: 35px 24px; }
+        .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .social { display: flex; gap: 12px; }
+        .social a { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; display: grid; place-items: center; }
+
+        .toast {
+            position: fixed;
+            left: 50%; bottom: 25px;
+            transform: translate(-50%, 100px);
+            background: var(--ink); color: white;
+            border-right: 5px solid var(--yellow);
+            padding: 13px 18px;
+            border-radius: 4px;
+            z-index: 30;
+            opacity: 0;
+            transition: .3s;
+        }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+        @media (max-width: 800px) {
+            .topbar { font-size: 11px; }
+            nav { height: 72px; }
+            .brand-name strong { font-size: 21px; }
+            .brand-mark { width: 38px; height: 38px; font-size: 21px; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px; right: 16px; left: 16px;
+                background: var(--paper);
+                flex-direction: column;
+                gap: 0;
+                border: 1px solid rgba(35,29,24,.1);
+                box-shadow: 0 15px 30px rgba(35,29,24,.15);
+                padding: 8px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { width: 100%; padding: 13px; text-align: center; }
+            .nav-order { display: block; padding: 9px 10px; font-size: 12px; box-shadow: 3px 3px 0 var(--yellow); }
+            .hero { min-height: 570px; background-position: 62% center; }
+            .hero-inner { width: calc(100% - 40px); }
+            .hero h1 { font-size: 48px; }
+            .hero p { font-size: 17px; }
+            .hero-actions { flex-wrap: wrap; }
+            .section { padding: 65px 20px; }
+            .section-head { align-items: start; }
+            .menu-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; }
+            .dish-image { height: 260px; }
+            .story-grid { gap: 35px; }
+            .story-photo { min-height: 380px; }
+            .stats { gap: 25px; }
+            .visit-card { transform: none; }
+            .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">التوصيل لباب بيتك • خدمة سريعة وطعم أصلي</div>
+    <nav>
+        <a class="brand" href="#home" aria-label="جدو صالح">
+            <div class="brand-mark">ج</div>
+            <div class="brand-name"><strong>جدو صالح</strong><span>كشري أصلي بطعم زمان</span></div>
+        </a>
+        <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+        <div class="nav-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#menu">المينيو</a>
+            <a href="#story">حكايتنا</a>
+            <a href="#visit">الفروع</a>
+        </div>
+        <button class="nav-order" id="cart-open" type="button">سلة الطلب <span class="cart-count" id="cart-count">0</span></button>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div class="eyebrow">الريخة المصرية الأصيلة</div>
+                <h1>كشري يشبع <span>القلب.</span></h1>
+                <p>عدس، رز، مكرونة، وسلطة بلدنا — طبق واحد وسع حكايات كتير. اتعمل بحب جدو من سنة 1984.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="document.querySelector('#menu').scrollIntoView()">شوف المينيو</button>
+                    <a class="btn btn-secondary" href="#visit">اكتشف الفروع</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="menu">
+            <div class="container">
+                <div class="section-head">
+                    <div><div class="kicker">اللي محدش بيعمله زي جدو</div><h2>اختار طبقك</h2><p class="price-note">أسعار الطواجن والبيتزا والحواوشي المعروضة مقترحة وقابلة للتعديل.</p></div>
+                </div>
+                <div class="menu-grid">
+                    <article class="dish">
+                        <div class="dish-image"><span class="tag">الأكتر طلبًا</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>كشري جدو الصغير</h3><span class="price">45 ج</span></div>
+                            <p>الطبق الأصلي بخلطة الجدو الخاصة: عدس، رز، مكرونة وصوص دمعة.</p>
+                            <button class="add-btn" data-dish="كشري جدو الصغير">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><span class="tag">جامد أوي</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>كشري جدو السلطان</h3><span class="price">75 ج</span></div>
+                            <p>كشري وأداء ملكي مع حمص بلدي، دقة وساقع، وزيادة صوص وثومية.</p>
+                            <button class="add-btn" data-dish="كشري جدو السلطان">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><span class="tag">حار وحلو</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>صحبة جدو</h3><span class="price">60 ج</span></div>
+                            <p>طبق عشاق الأكل الدايد: كشري، شطة، ثومية، صوص حار وفتات مقرمش.</p>
+                            <button class="add-btn" data-dish="صحبة جدو">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Red_Sauce_Penne_Pasta_with_Turkish_Pide.jpg" alt="مكرونة قلم بصلصة حمراء" loading="lazy"><span class="tag">طواجن مكرونة قلم</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>طاجن مكرونة قلم باللحمة</h3><span class="price">٥٠ ج</span></div>
+                            <p>مكرونة قلم بصلصة الطماطم واللحمة المتسبكة، مخبوزة ومتقدمة سخنة في الطاجن.</p>
+                            <div class="price-note">حجم واحد • السعر بالجنيه المصري</div>
+                            <button class="add-btn" data-dish="طاجن مكرونة قلم باللحمة">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><img src="penne-chicken-tagen.svg" alt="رسم توضيحي لطاجن مكرونة قلم بالفراخ وصلصة الطماطم" loading="lazy"><span class="tag">طواجن مكرونة قلم</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>طاجن مكرونة قلم بالفراخ</h3><span class="price">٥٥ ج</span></div>
+                            <p>مكرونة قلم بقطع الفراخ المتبلة وصلصة الطماطم، مخبوزة ومتقدمة سخنة في الطاجن.</p>
+                            <div class="price-note">حجم واحد • السعر بالجنيه المصري</div>
+                            <button class="add-btn" data-dish="طاجن مكرونة قلم بالفراخ">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><img src="penne-liver-tagen.svg" alt="رسم توضيحي لطاجن مكرونة قلم بالكبدة وصلصة الطماطم" loading="lazy"><span class="tag">طواجن مكرونة قلم</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>طاجن مكرونة قلم بالكبدة</h3><span class="price">٥٠ ج</span></div>
+                            <p>مكرونة قلم بصلصة الطماطم وقطع الكبدة المتبلة بالفلفل والثوم، مخبوزة ومتقدمة سخنة في الطاجن.</p>
+                            <div class="price-note">حجم واحد • السعر بالجنيه المصري</div>
+                            <button class="add-btn" data-dish="طاجن مكرونة قلم بالكبدة">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pizza_%2817425076966%29.jpg/960px-Pizza_%2817425076966%29.jpg" alt="بيتزا شرقي بالجبنة والإضافات" loading="lazy"><span class="tag">بيتزا شرقي</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>بيتزا شرقي</h3></div>
+                            <p>عجينة شرقي بصلصة جدو وجبنة موتزاريلا. اختار الحشو اللي بتحبه:</p>
+                            <ul class="dish-options"><li>جبنة مشكلة أو سجق</li><li>لحمة مفرومة أو فراخ</li><li>بسطرمة أو ميكس جدو</li></ul>
+                            <div class="price-note">الأسعار بالجنيه المصري</div>
+                            <table class="price-list">
+                                <thead><tr><th>النكهة</th><th>صغير</th><th>وسط</th><th>كبير</th></tr></thead>
+                                <tbody><tr><td>جبنة مشكلة</td><td>١٢٠ ج</td><td>١٧٠ ج</td><td>٢٣٠ ج</td></tr><tr><td>سجق</td><td>١٣٠ ج</td><td>١٨٠ ج</td><td>٢٤٠ ج</td></tr><tr><td>لحمة مفرومة</td><td>١٣٠ ج</td><td>١٨٠ ج</td><td>٢٤٠ ج</td></tr><tr><td>فراخ</td><td>١٣٥ ج</td><td>١٨٥ ج</td><td>٢٤٥ ج</td></tr><tr><td>بسطرمة</td><td>١٤٠ ج</td><td>١٩٥ ج</td><td>٢٦٠ ج</td></tr><tr><td>ميكس جدو</td><td>١٥٠ ج</td><td>٢١٠ ج</td><td>٢٨٠ ج</td></tr></tbody>
+                            </table>
+                            <button class="add-btn" data-dish="بيتزا شرقي">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Pizza_%2817450755191%29.jpg/960px-Pizza_%2817450755191%29.jpg" alt="بيتزا إيطالي مخبوزة بالفرن" loading="lazy"><span class="tag">بيتزا إيطالي</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>بيتزا إيطالي</h3></div>
+                            <p>عجينة إيطالي رفيعة، صلصة طماطم وجبنة. نكهاتنا:</p>
+                            <ul class="dish-options"><li>مارجريتا أو خضار</li><li>فراخ أو بيبروني</li><li>أربع أجبان</li></ul>
+                            <div class="price-note">الأسعار بالجنيه المصري</div>
+                            <table class="price-list">
+                                <thead><tr><th>النكهة</th><th>صغير</th><th>وسط</th><th>كبير</th></tr></thead>
+                                <tbody><tr><td>مارجريتا</td><td>١٠٠ ج</td><td>١٥٠ ج</td><td>٢١٠ ج</td></tr><tr><td>خضار</td><td>١١٥ ج</td><td>١٦٥ ج</td><td>٢٢٥ ج</td></tr><tr><td>فراخ</td><td>١٣٠ ج</td><td>١٨٠ ج</td><td>٢٤٠ ج</td></tr><tr><td>بيبروني</td><td>١٤٠ ج</td><td>١٩٥ ج</td><td>٢٦٠ ج</td></tr><tr><td>أربع أجبان</td><td>١٤٥ ج</td><td>٢٠٠ ج</td><td>٢٧٠ ج</td></tr></tbody>
+                            </table>
+                            <button class="add-btn" data-dish="بيتزا إيطالي">أضف للطلب</button>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <div class="dish-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hawawshi_Main_2_Mohamed_Moheyeldin.jpg/960px-Hawawshi_Main_2_Mohamed_Moheyeldin.jpg" alt="حواوشي إسكندراني حقيقي محشو باللحم" loading="lazy"><span class="tag">إسكندراني أصلي</span></div>
+                        <div class="dish-info">
+                            <div class="dish-title"><h3>حواوشي إسكندراني</h3></div>
+                            <p>عيش إسكندراني محشو بلحمة متبلة، مخبوز ومقرمش من بره.</p>
+                            <ul class="dish-options"><li>كلاسيك</li><li>بالجبنة</li><li>حار إسكندراني</li></ul>
+                            <div class="price-note">الأسعار بالجنيه المصري • تبدأ من ٣٠ ج</div>
+                            <table class="price-list">
+                                <thead><tr><th>النكهة</th><th>فردي</th><th>دبل</th></tr></thead>
+                                <tbody><tr><td>كلاسيك</td><td>٣٠ ج</td><td>٥٥ ج</td></tr><tr><td>بالجبنة</td><td>٤٠ ج</td><td>٧٠ ج</td></tr><tr><td>حار إسكندراني</td><td>٣٥ ج</td><td>٦٥ ج</td></tr></tbody>
+                            </table>
+                            <button class="add-btn" data-dish="حواوشي إسكندراني">أضف للطلب</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section story" id="story">
+            <div class="container story-grid">
+                <div class="story-photo"></div>
+                <div>
+                    <div class="kicker">حكاية بدأت بعربية في شارع ضيق</div>
+                    <h2>من عربية لمكان كل العيلة بتحبه</h2>
+                    <p>بدأ جدو صالح ومعاه طاسة كبيرة وكمية عزم صغيرين في شارع ضيق بالحي. مع الوقت، ولاد الحي والناس كلها عرفوا الطعم ده: نضيف، سخن، ومقرمش في الصدر.</p>
+                    <div class="stats">
+                        <div class="stat"><strong>40+</strong><span>سنة خبرة</span></div>
+                        <div class="stat"><strong>12</strong><span>فرعًا في مصر</span></div>
+                        <div class="stat"><strong>1M+</strong><span>طبق محبوب</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section visit" id="visit">
+            <div class="container visit-grid">
+                <div>
+                    <div class="kicker">تعالى كُل عندنا</div>
+                    <h2>اشتياقك للكشري يوصلنا!</h2>
+                    <p>زور أقرب فرع لجدو صالح، أو اطلب لشقتك واحنا نوصل الصوص سخن والطعم بيلمع.</p>
+                    <button class="btn btn-primary" onclick="showToast('سيتم عرض أقرب فرع لك قريبًا')">اعرف أقرب فرع</button>
+                </div>
+                <div class="visit-card">
+                    <div><strong>فرع عزبة النخل</strong><span>مفتوح 24 ساعة يوميًا</span></div>
+                    <div><strong>فرع السلام</strong><span>مفتوح 24 ساعة يوميًا</span></div>
+                    <div><strong>فرع المطرية</strong><span>مفتوح 24 ساعة يوميًا</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="brand-name"><strong style="color:#f1b52b">جدو صالح</strong><span style="color:#ccc">كشري مصرية أصلي</span></div>
+            <div>© 2026 كل الحقوق محفوظة</div>
+            <div class="social"><a href="#" aria-label="فيسبوك">ف</a><a href="#" aria-label="إنستجرام">إن</a></div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+        <div class="order-dialog-inner">
+            <div class="dialog-heading">
+                <h2 id="order-dialog-title">طلبك</h2>
+                <button class="dialog-close" id="cart-close" type="button" aria-label="إغلاق">×</button>
+            </div>
+            <ul class="cart-items" id="cart-items"></ul>
+            <div class="cart-total"><span>الإجمالي</span><span id="cart-total">0 ج</span></div>
+            <button class="cart-clear" id="cart-clear" type="button">إفراغ الطلب</button>
+            <form class="checkout-form" id="checkout-form">
+                <h3>بيانات التوصيل</h3>
+                <label class="checkout-field">
+                    <span>الاسم بالكامل *</span>
+                    <input name="customerName" type="text" autocomplete="name" required maxlength="80" placeholder="اكتب اسمك">
+                </label>
+                <label class="checkout-field">
+                    <span>رقم الموبايل *</span>
+                    <input name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[\d٠-٩]{8,15}" required maxlength="15" placeholder="مثال: 01xxxxxxxxx">
+                </label>
+                <label class="checkout-field">
+                    <span>رقم موبايل بديل (اختياري)</span>
+                    <input name="alternatePhone" type="tel" inputmode="numeric" pattern="[\d٠-٩]{8,15}" maxlength="15" placeholder="أرقام فقط، من 8 إلى 15 رقمًا">
+                </label>
+                <label class="checkout-field">
+                    <span>العنوان بالتفصيل *</span>
+                    <input name="address" type="text" autocomplete="street-address" required maxlength="180" placeholder="الشارع ورقم العقار والمنطقة">
+                </label>
+                <label class="checkout-field">
+                    <span>مكان مميز قريب منك *</span>
+                    <input name="landmark" type="text" required maxlength="120" placeholder="مثال: بجوار المسجد أو أمام المدرسة">
+                </label>
+                <label class="checkout-field">
+                    <span>ملاحظات على الطلب</span>
+                    <textarea name="notes" maxlength="500" placeholder="أي تفاصيل أو تعليمات إضافية"></textarea>
+                </label>
+                <button class="checkout-submit" type="submit">جهّز تفاصيل الطلب</button>
+                <p class="checkout-hint">بعد تجهيز الطلب انسخ ملخصه وأرسله للمطعم. لن يتم إرسال بياناتك تلقائيًا.</p>
+            </form>
+            <div class="order-summary-wrap" id="order-summary-wrap" hidden>
+                <label class="checkout-field" for="order-summary">ملخص الطلب</label>
+                <textarea class="order-summary" id="order-summary" readonly></textarea>
+                <button class="copy-order" id="copy-order" type="button">انسخ تفاصيل الطلب</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        const orderDialog = document.getElementById('order-dialog');
+        const cartItemsElement = document.getElementById('cart-items');
+        const cartCountElement = document.getElementById('cart-count');
+        const cartTotalElement = document.getElementById('cart-total');
+        const checkoutForm = document.getElementById('checkout-form');
+        const orderSummaryWrap = document.getElementById('order-summary-wrap');
+        const orderSummary = document.getElementById('order-summary');
+        const orderItems = [];
+
+        function parsePrice(value) {
+            const westernDigits = value.replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+            const price = Number(westernDigits.replace(/[^\d]/g, ''));
+            if (!Number.isFinite(price) || price <= 0) throw new Error('سعر غير صالح في قائمة الطعام.');
+            return price;
+        }
+
+        function makeSelect(label, options) {
+            const wrapper = document.createElement('label');
+            wrapper.className = 'order-option';
+            const labelText = document.createElement('span');
+            labelText.textContent = label;
+            const select = document.createElement('select');
+            select.setAttribute('aria-label', label);
+            options.forEach(option => {
+                const element = document.createElement('option');
+                element.value = option.value;
+                element.textContent = option.label;
+                select.appendChild(element);
+            });
+            wrapper.append(labelText, select);
+            return { wrapper, select };
+        }
+
+        document.querySelectorAll('.dish').forEach(dish => {
+            const button = dish.querySelector('.add-btn');
+            const table = dish.querySelector('.price-list');
+            const title = dish.querySelector('h3').textContent.trim();
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'order-options';
+            const selectedPrice = document.createElement('div');
+            selectedPrice.className = 'order-price';
+            const quantityLabel = document.createElement('label');
+            quantityLabel.className = 'order-option';
+            const quantityCaption = document.createElement('span');
+            quantityCaption.textContent = 'الكمية';
+            const quantityInput = document.createElement('input');
+            quantityInput.className = 'quantity-input';
+            quantityInput.type = 'number';
+            quantityInput.min = '1';
+            quantityInput.max = '20';
+            quantityInput.value = '1';
+            quantityInput.setAttribute('aria-label', 'الكمية');
+            quantityLabel.append(quantityCaption, quantityInput);
+            let priceForSelection;
+            let selectionLabel = '';
+
+            if (table) {
+                const headers = Array.from(table.querySelectorAll('thead th'), cell => cell.textContent.trim());
+                const rows = Array.from(table.querySelectorAll('tbody tr'), row =>
+                    Array.from(row.querySelectorAll('td'), cell => cell.textContent.trim())
+                );
+                const hasFlavors = headers.length > 2;
+                let flavorSelect;
+                let sizeSelect;
+                let choices;
+
+                if (hasFlavors) {
+                    choices = rows.map(row => row[0]);
+                    const flavorControl = makeSelect(headers[0], choices.map(value => ({ value, label: value })));
+                    flavorSelect = flavorControl.select;
+                    optionsContainer.appendChild(flavorControl.wrapper);
+                    const sizes = headers.slice(1);
+                    const sizeControl = makeSelect('الحجم', sizes.map(value => ({ value, label: value })));
+                    sizeSelect = sizeControl.select;
+                    optionsContainer.appendChild(sizeControl.wrapper);
+                    priceForSelection = () => parsePrice(rows.find(row => row[0] === flavorSelect.value)[headers.indexOf(sizeSelect.value)]);
+                    selectionLabel = () => flavorSelect.value + ' - ' + sizeSelect.value;
+                } else {
+                    const sizes = rows.map(row => row[0]);
+                    const sizeControl = makeSelect(headers[0], sizes.map(value => ({ value, label: value })));
+                    sizeSelect = sizeControl.select;
+                    optionsContainer.appendChild(sizeControl.wrapper);
+                    priceForSelection = () => parsePrice(rows.find(row => row[0] === sizeSelect.value)[1]);
+                    selectionLabel = () => sizeSelect.value;
+                }
+
+                const refreshPrice = () => { selectedPrice.textContent = priceForSelection() + ' ج'; };
+                optionsContainer.appendChild(selectedPrice);
+                optionsContainer.addEventListener('change', refreshPrice);
+                refreshPrice();
+            } else {
+                const priceElement = dish.querySelector('.price');
+                if (!priceElement) throw new Error('السعر غير موجود للصنف: ' + title);
+                const fixedPrice = parsePrice(priceElement.textContent);
+                priceForSelection = () => fixedPrice;
+            }
+
+            optionsContainer.appendChild(quantityLabel);
+            button.before(optionsContainer);
+            button.addEventListener('click', () => {
+                const quantity = Number(quantityInput.value);
+                if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+                    showToast('اختار كمية من 1 إلى 20');
+                    quantityInput.focus();
+                    return;
+                }
+
+                const unitPrice = priceForSelection();
+                const choice = typeof selectionLabel === 'function' ? selectionLabel() : '';
+                const existing = orderItems.find(item => item.title === title && item.choice === choice && item.unitPrice === unitPrice);
+                if (existing) existing.quantity += quantity;
+                else orderItems.push({ title, choice, unitPrice, quantity });
+                renderOrder();
+                showToast('تمت إضافة «' + title + (choice ? ' - ' + choice : '') + '» للطلب');
+            });
+        });
+
+        function renderOrder() {
+            cartItemsElement.replaceChildren();
+            orderSummaryWrap.hidden = true;
+            orderSummary.value = '';
+            let itemCount = 0;
+            let total = 0;
+
+            orderItems.forEach((item, index) => {
+                itemCount += item.quantity;
+                total += item.unitPrice * item.quantity;
+                const row = document.createElement('li');
+                row.className = 'cart-item';
+                const details = document.createElement('div');
+                details.className = 'cart-item-details';
+                const name = document.createElement('strong');
+                name.textContent = item.title;
+                const detail = document.createElement('small');
+                detail.textContent = [item.choice, 'الكمية: ' + item.quantity, 'سعر الوحدة: ' + item.unitPrice + ' ج'].filter(Boolean).join(' • ');
+                const remove = document.createElement('button');
+                remove.className = 'cart-remove';
+                remove.type = 'button';
+                remove.textContent = 'حذف';
+                remove.setAttribute('aria-label', 'حذف ' + item.title);
+                remove.addEventListener('click', () => {
+                    orderItems.splice(index, 1);
+                    renderOrder();
+                });
+                details.append(name, detail);
+                row.append(details, remove);
+                cartItemsElement.appendChild(row);
+            });
+
+            if (!orderItems.length) {
+                const empty = document.createElement('li');
+                empty.className = 'cart-empty';
+                empty.textContent = 'لسه ما اخترتش أصناف. اختار اللي تحبه من المنيو.';
+                cartItemsElement.appendChild(empty);
+            }
+            cartCountElement.textContent = itemCount;
+            cartTotalElement.textContent = total + ' ج';
+        }
+
+        document.getElementById('cart-open').addEventListener('click', () => orderDialog.showModal());
+        document.getElementById('cart-close').addEventListener('click', () => orderDialog.close());
+        document.getElementById('cart-clear').addEventListener('click', () => {
+            orderItems.length = 0;
+            renderOrder();
+        });
+        checkoutForm.addEventListener('submit', event => {
+            event.preventDefault();
+            if (orderItems.length === 0) {
+                showToast('أضف صنفًا واحدًا على الأقل قبل تجهيز الطلب');
+                return;
+            }
+
+            const customer = new FormData(checkoutForm);
+            const orderLines = orderItems.map(item =>
+                '• ' + item.title +
+                (item.choice ? ' (' + item.choice + ')' : '') +
+                ' × ' + item.quantity + ' = ' + (item.unitPrice * item.quantity) + ' ج'
+            );
+            const total = orderItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+            const summaryLines = [
+                'طلب من جدو صالح',
+                'الاسم: ' + customer.get('customerName').trim(),
+                'رقم الموبايل: ' + customer.get('phone').trim(),
+                customer.get('alternatePhone').trim() ? 'رقم بديل: ' + customer.get('alternatePhone').trim() : '',
+                'العنوان: ' + customer.get('address').trim(),
+                'مكان مميز: ' + customer.get('landmark').trim(),
+                '',
+                'الأصناف:',
+                ...orderLines,
+                'الإجمالي: ' + total + ' ج',
+                customer.get('notes').trim() ? 'ملاحظات: ' + customer.get('notes').trim() : ''
+            ].filter(Boolean);
+
+            orderSummary.value = summaryLines.join('\n');
+            orderSummaryWrap.hidden = false;
+            showToast('تم تجهيز ملخص الطلب؛ انسخه وأرسله للمطعم');
+        });
+        document.getElementById('copy-order').addEventListener('click', async () => {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                orderSummary.focus();
+                orderSummary.select();
+                showToast('انسخ النص المحدد يدويًا لإرساله للمطعم');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(orderSummary.value);
+                showToast('تم نسخ ملخص الطلب');
+            } catch (error) {
+                orderSummary.focus();
+                orderSummary.select();
+                showToast('تعذر النسخ تلقائيًا؛ انسخ النص المحدد يدويًا');
+            }
+        });
+        orderDialog.addEventListener('click', event => {
+            if (event.target === orderDialog) orderDialog.close();
+        });
+        renderOrder();
+    </script>
+
+</body>
+</html>
